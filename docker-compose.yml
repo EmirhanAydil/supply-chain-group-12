@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:16
+    container_name: supply_chain_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: adminpassword
+      POSTGRES_DB: supply_chain
+      TZ: Europe/Istanbul
+      PGTZ: Europe/Istanbul
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d supply_chain"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - supply_net
+
+  web:
+    build: .
+    container_name: supply_chain_web
+    restart: always
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - supply_net
+
+networks:
+  supply_net:
+    driver: bridge
+
+volumes:
+  pgdata:

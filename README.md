@@ -17,8 +17,8 @@ A containerized web-based Supply Chain Management and ERP system developed with 
 
 1. Clone the repository and navigate to the project directory:
    ```bash
-   git clone <repository-url>
-   cd <repository-folder>
+   git clone https://github.com/EmirhanAydil/supply-chain-group-12.git
+   cd supply-chain-group-12
    ```
 
 2. Build and launch the containers:

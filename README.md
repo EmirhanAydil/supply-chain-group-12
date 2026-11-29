@@ -9,6 +9,8 @@ A containerized web-based Supply Chain Management and ERP system developed with 
 ---
 
 ## Getting Started
+## Live Demo
+- **AWS EC2 Deployment:** http://16.171.21.113:8080
 
 ### Prerequisites
 - [Docker](https://www.docker.com/) and [Docker Compose](https://docs.docker.com/compose/)
